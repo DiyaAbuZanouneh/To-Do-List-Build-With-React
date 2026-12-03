@@ -11,11 +11,15 @@ function App() {
     { id: 2, text: 'Build a Todo App', completed: false },
   ])
 
+  function addTodo(text) {
+    const newTodo = { id: Date.now(), text: text, completed: false }
+    setTodos([...todos, newTodo])
+  }
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/todos" element={<TodoListPage todos={todos} />} />
-    </Routes>
+      <Route path="/todos" element={<TodoListPage todos={todos} onAddTodo={addTodo} />} />    </Routes>
   )
 }
 
